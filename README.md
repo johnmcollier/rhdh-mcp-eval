@@ -1,14 +1,16 @@
 # RHDH MCP Evaluation
 
-This branch contains the evaluation resources for **RHDH 1.10.2**, covering the MCP tool-calling capabilities of Red Hat Developer Hub / Backstage MCP tools from [`rhdh-plugins/workspaces/mcp-integrations`](https://github.com/redhat-developer/rhdh-plugins/tree/main/workspaces/mcp-integrations).
+This repository contains the evaluation resources for **RHDH 1.10.2**, covering the MCP tool-calling capabilities of Red Hat Developer Hub / Backstage MCP tools from [`rhdh-plugins/workspaces/mcp-integrations`](https://github.com/redhat-developer/rhdh-plugins/tree/main/workspaces/mcp-integrations).
 
 **Canonical repo:** https://github.com/redhat-developer/rhdh-mcp-eval
+
+[RHDH 2.1 dataset and verification notes](dataset/2.1/) cover the rolling demo's 19 live MCP actions. The campaign results and instructions below cover RHDH 1.10.2.
 
 ## 📂 Repository Structure
 
 | Path | Description |
 | --- | --- |
-| **[📂 dataset](./dataset)** | Gold dataset — 99 conversations with expected tool calls and responses |
+| **[📂 dataset](./dataset)** | Release datasets with expected tool calls and responses |
 | **[📂 evaluation-result](./evaluation-result)** | Detailed metrics and outcome reports from the model evaluations |
 | **[📂 config](./config)** | Scoring configuration for `lightspeed-eval` |
 | **[📂 scripts](./scripts)** | Gold builder, multi-provider trace gen, campaign runner |

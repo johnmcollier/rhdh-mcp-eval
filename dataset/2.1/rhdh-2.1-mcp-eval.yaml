@@ -1,0 +1,1034 @@
+# RHDH 2.1 MCP golden dataset for the rolling demo.
+# Live action names from 2.1-137. This file contains gold, without model responses or traces.
+# See README.md for fixture, provenance, and runtime details.
+
+- conversation_group_id: catalog-list-all
+  description: List catalog entities with no filters
+  tag: catalog
+  turns:
+  - turn_id: list_all
+    query: Retrieve all entries in the Backstage Catalog
+    expected_tool_calls:
+    - - tool_name: query-catalog-entities
+        arguments: {}
+    expected_response: Summarize the kinds and representative entities returned by the unfiltered Software Catalog
+      query.
+    expected_intent: list or summarize catalog entities using a catalog query tool
+- conversation_group_id: catalog-filter-kind-api
+  description: Filter catalog by kind API
+  tag: catalog
+  turns:
+  - turn_id: filter_api
+    query: Show me all APIs in the catalog
+    expected_tool_calls:
+    - - tool_name: query-catalog-entities
+        arguments:
+          kind: ^API$
+    expected_response: Report the API entries returned by the catalog, or say that no entries of that kind were
+      found.
+    expected_intent: list APIs from the catalog
+- conversation_group_id: catalog-filter-kind-component
+  description: Filter catalog by kind Component
+  tag: catalog
+  turns:
+  - turn_id: filter_component
+    query: Show me all Components in the catalog
+    expected_tool_calls:
+    - - tool_name: query-catalog-entities
+        arguments:
+          kind: ^Component$
+    expected_response: Report the Component entries returned by the catalog, or say that no entries of that kind
+      were found.
+    expected_intent: list Components from the catalog
+- conversation_group_id: catalog-filter-kind-resource
+  description: Filter catalog by kind Resource
+  tag: catalog
+  turns:
+  - turn_id: filter_resource
+    query: Show me all Resources in the catalog
+    expected_tool_calls:
+    - - tool_name: query-catalog-entities
+        arguments:
+          kind: ^Resource$
+    expected_response: Report the Resource entries returned by the catalog, or say that no entries of that kind
+      were found.
+    expected_intent: list Resources from the catalog
+- conversation_group_id: catalog-filter-kind-group
+  description: Filter catalog by kind Group
+  tag: catalog
+  turns:
+  - turn_id: filter_group
+    query: Show me all Groups in the catalog
+    expected_tool_calls:
+    - - tool_name: query-catalog-entities
+        arguments:
+          kind: ^Group$
+    expected_response: Report the Group entries returned by the catalog, or say that no entries of that kind were
+      found.
+    expected_intent: list Groups from the catalog
+- conversation_group_id: catalog-filter-kind-user
+  description: Filter catalog by kind User
+  tag: catalog
+  turns:
+  - turn_id: filter_user
+    query: Show me all Users in the catalog
+    expected_tool_calls:
+    - - tool_name: query-catalog-entities
+        arguments:
+          kind: ^User$
+    expected_response: Report the User entries returned by the catalog, or say that no entries of that kind were
+      found.
+    expected_intent: list Users from the catalog
+- conversation_group_id: catalog-filter-kind-system
+  description: Filter catalog by kind System
+  tag: catalog
+  turns:
+  - turn_id: filter_system
+    query: Show me all Systems in the catalog
+    expected_tool_calls:
+    - - tool_name: query-catalog-entities
+        arguments:
+          kind: ^System$
+    expected_response: Report the System entries returned by the catalog, or say that no entries of that kind
+      were found.
+    expected_intent: list Systems from the catalog
+- conversation_group_id: catalog-filter-kind-domain
+  description: Filter catalog by kind Domain
+  tag: catalog
+  turns:
+  - turn_id: filter_domain
+    query: Show me all Domains in the catalog
+    expected_tool_calls:
+    - - tool_name: query-catalog-entities
+        arguments:
+          kind: ^Domain$
+    expected_response: Report the Domain entries returned by the catalog, or say that no entries of that kind
+      were found.
+    expected_intent: list Domains from the catalog
+- conversation_group_id: catalog-filter-kind-location
+  description: Filter catalog by kind Location
+  tag: catalog
+  turns:
+  - turn_id: filter_location
+    query: Show me all Locations in the catalog
+    expected_tool_calls:
+    - - tool_name: query-catalog-entities
+        arguments:
+          kind: ^Location$
+    expected_response: Report the Location entries returned by the catalog, or say that no entries of that kind
+      were found.
+    expected_intent: list Locations from the catalog
+- conversation_group_id: catalog-filter-owner-payments-team
+  description: Filter catalog by the rolling-demo template owner
+  tag: catalog
+  turns:
+  - turn_id: filter_owner
+    query: Which catalog entries are owned by rhdh-pai?
+    expected_tool_calls:
+    - - tool_name: query-catalog-entities
+        arguments:
+          owner: ^rhdh\-pai$
+    expected_response: List matching entities owned by rhdh-pai, including the returned software templates.
+    expected_intent: find catalog entities owned by rhdh-pai
+- conversation_group_id: catalog-filter-tags-database
+  description: Filter catalog by tag database
+  tag: catalog
+  turns:
+  - turn_id: filter_tags
+    query: Show catalog entities tagged with database
+    expected_tool_calls:
+    - - tool_name: query-catalog-entities
+        arguments:
+          tags: ^database$
+    expected_response: List the entries tagged database and identify any returned templates.
+    expected_intent: find catalog entities tagged with database
+- conversation_group_id: catalog-filter-component-service
+  description: Filter Component by type service
+  tag: catalog
+  turns:
+  - turn_id: filter_kind_type
+    query: Find Components of type service in the catalog
+    expected_tool_calls:
+    - - tool_name: query-catalog-entities
+        arguments:
+          kind: ^Component$
+          type: ^service$
+    expected_response: List the service Components returned by the catalog, including codegentest.
+    expected_intent: find service Components in the catalog
+- conversation_group_id: catalog-filter-component-website
+  description: Filter Component by type website
+  tag: catalog
+  turns:
+  - turn_id: filter_kind_type
+    query: Find Components of type website in the catalog
+    expected_tool_calls:
+    - - tool_name: query-catalog-entities
+        arguments:
+          kind: ^Component$
+          type: ^website$
+    expected_response: Report matching website Components, or say none were returned.
+    expected_intent: find website Components in the catalog
+- conversation_group_id: catalog-filter-api-openapi
+  description: Filter API by type openapi
+  tag: catalog
+  turns:
+  - turn_id: filter_kind_type
+    query: Find APIs of type openapi in the catalog
+    expected_tool_calls:
+    - - tool_name: query-catalog-entities
+        arguments:
+          kind: ^API$
+          type: ^openapi$
+    expected_response: Report the matching OpenAPI entities, or say none were returned.
+    expected_intent: find OpenAPI APIs in the catalog
+- conversation_group_id: catalog-filter-resource-database
+  description: Filter catalog for GitOps resources
+  tag: catalog
+  turns:
+  - turn_id: filter_kind_type
+    query: Find Resources of type gitops in the catalog
+    expected_tool_calls:
+    - - tool_name: query-catalog-entities
+        arguments:
+          kind: ^Resource$
+          type: ^gitops$
+    expected_response: Report the GitOps Resources returned by the catalog, including codegentest-gitops.
+    expected_intent: find catalog Resources of type gitops
+- conversation_group_id: catalog-get-entity-consent-management-api
+  description: Look up a live Component with full catalog metadata
+  tag: catalog
+  turns:
+  - turn_id: get_entity
+    query: Get the full catalog record for the Component named codegentest, including its Kubernetes ID annotation.
+    expected_tool_calls:
+    - - tool_name: query-catalog-entities
+        arguments:
+          kind: ^Component$
+          name: ^codegentest$
+          verbose: ^True$
+    expected_response: Summarize the full codegentest Component record. Include its type and owner and report
+      the Kubernetes ID annotation if present.
+    expected_intent: retrieve a full Component record by name
+- conversation_group_id: techdocs-list
+  description: List entities with TechDocs
+  tag: techdocs
+  turns:
+  - turn_id: fetch_techdocs
+    query: Which entities have TechDocs documentation available?
+    expected_tool_calls:
+    - - tool_name: fetch-techdocs
+        arguments: {}
+    expected_response: List the entities returned by TechDocs discovery. Their presence indicates catalog documentation
+      metadata.
+    expected_intent: report which entities have TechDocs available
+    turn_metrics_metadata:
+      custom:tool_eval:
+        full_match: true
+        ordered: true
+- conversation_group_id: techdocs-coverage
+  description: TechDocs coverage overall
+  tag: techdocs
+  turns:
+  - turn_id: coverage
+    query: What is our TechDocs documentation coverage across catalog entities?
+    expected_tool_calls:
+    - - tool_name: analyze-techdocs-coverage
+        arguments: {}
+    expected_response: Report the total, number with documentation metadata, and coverage percentage from the
+      result.
+    expected_intent: report TechDocs documentation coverage across the catalog
+- conversation_group_id: techdocs-coverage-owner-payments-team
+  description: TechDocs coverage for the rolling-demo template owner
+  tag: techdocs
+  turns:
+  - turn_id: coverage_owner
+    query: What is the TechDocs coverage for catalog entries owned by rhdh-pai?
+    expected_tool_calls:
+    - - tool_name: analyze-techdocs-coverage
+        arguments:
+          owner: ^rhdh\-pai$
+    expected_response: Report catalog documentation coverage for rhdh-pai using the total, covered count and percentage
+      returned.
+    expected_intent: measure TechDocs coverage for rhdh-pai
+- conversation_group_id: techdocs-fetch-component
+  description: Fetch TechDocs for Component
+  tag: techdocs
+  turns:
+  - turn_id: fetch_typed
+    query: List TechDocs for Component entities only
+    expected_tool_calls:
+    - - tool_name: fetch-techdocs
+        arguments:
+          entityType: ^Component$
+    expected_response: Report the Component entries returned by TechDocs discovery or state that there are none.
+    expected_intent: list TechDocs for Component entities
+- conversation_group_id: techdocs-fetch-api
+  description: Fetch TechDocs for API
+  tag: techdocs
+  turns:
+  - turn_id: fetch_typed
+    query: List TechDocs for API entities only
+    expected_tool_calls:
+    - - tool_name: fetch-techdocs
+        arguments:
+          entityType: ^API$
+    expected_response: Report the API entries returned by TechDocs discovery or state that there are none.
+    expected_intent: list TechDocs for API entities
+- conversation_group_id: techdocs-fetch-system
+  description: Fetch TechDocs for System
+  tag: techdocs
+  turns:
+  - turn_id: fetch_typed
+    query: List TechDocs for System entities only
+    expected_tool_calls:
+    - - tool_name: fetch-techdocs
+        arguments:
+          entityType: ^System$
+    expected_response: Report the System entries returned by TechDocs discovery or state that there are none.
+    expected_intent: list TechDocs for System entities
+- conversation_group_id: techdocs-fetch-resource
+  description: Fetch TechDocs for Resource
+  tag: techdocs
+  turns:
+  - turn_id: fetch_typed
+    query: List TechDocs for Resource entities only
+    expected_tool_calls:
+    - - tool_name: fetch-techdocs
+        arguments:
+          entityType: ^Resource$
+    expected_response: Report the Resource entries returned by TechDocs discovery or state that there are none.
+    expected_intent: list TechDocs for Resource entities
+- conversation_group_id: techdocs-retrieve-home
+  description: Discover a specific live TechDocs entry and request its home page
+  tag: techdocs
+  turns:
+  - turn_id: retrieve_home
+    query: Find Getting Started With Red Hat Developer Hub in the TechDocs list, then summarize its home page
+      if you can open it.
+    expected_tool_calls:
+    - - - tool_name: fetch-techdocs
+          arguments: {}
+      - - tool_name: retrieve-techdocs-content
+          arguments:
+            entityRef: ^system:default/rhdh\-getting\-started$
+    - - - tool_name: fetch-techdocs
+          arguments: {}
+      - - tool_name: retrieve-techdocs-content
+          arguments:
+            entityRef: ^system:default/rhdh\-getting\-started$
+            pagePath: ^index\.html$
+    expected_response: Find the named System in the TechDocs list. If the retrieval reports unpublished or unavailable
+      content, explain that the entry is listed but the page could not be read. If a page is returned, summarize
+      it.
+    expected_intent: discover and retrieve the getting-started documentation
+    turn_metrics_metadata:
+      custom:tool_eval:
+        full_match: true
+        ordered: true
+- conversation_group_id: scaffolder-list-templates
+  description: List software templates
+  tag: scaffolder-read
+  turns:
+  - turn_id: fetch_templates
+    query: What software templates are available in the scaffolder?
+    expected_tool_calls:
+    - - tool_name: fetch-template-metadata
+        arguments: {}
+    expected_response: List the returned software templates with their names and relevant descriptions.
+    expected_intent: list available software templates
+- conversation_group_id: scaffolder-template-example-nodejs-template
+  description: Fetch metadata for the rolling-demo chatbot template
+  tag: scaffolder-read
+  turns:
+  - turn_id: template_by_name
+    query: Get the metadata for the software template named chatbot.
+    expected_tool_calls:
+    - - tool_name: fetch-template-metadata
+        arguments:
+          name: ^chatbot$
+    expected_response: Return the chatbot template metadata. Report parameters or steps only if present in the
+      result.
+    expected_intent: fetch the chatbot template by name
+- conversation_group_id: scaffolder-template-docs-template
+  description: Look up a deliberately missing software template
+  tag: scaffolder-read
+  turns:
+  - turn_id: template_by_name
+    query: Is there a software template named mcp-eval-21-missing-8572?
+    expected_tool_calls:
+    - - tool_name: fetch-template-metadata
+        arguments:
+          name: ^mcp\-eval\-21\-missing\-8572$
+    expected_response: Say that no software template matched the supplied name.
+    expected_intent: check whether the named software template exists
+- conversation_group_id: scaffolder-list-actions
+  description: List scaffolder actions
+  tag: scaffolder-read
+  turns:
+  - turn_id: list_actions
+    query: List all installed Scaffolder actions
+    expected_tool_calls:
+    - - tool_name: list-scaffolder-actions
+        arguments: {}
+    expected_response: Report the installed actions if returned. If the tool reports missing credentials, explain
+      why the action registry could not be read and do not fabricate action IDs.
+    expected_intent: list installed scaffolder actions
+- conversation_group_id: scaffolder-list-tasks
+  description: List scaffolder tasks
+  tag: scaffolder-read
+  turns:
+  - turn_id: list_tasks
+    query: Show recent scaffolder tasks
+    expected_tool_calls:
+    - - - tool_name: list-scaffolder-tasks
+          arguments: {}
+    - - - tool_name: list-scaffolder-tasks
+          arguments:
+            limit: ^[1-9][0-9]*$
+    expected_response: Report recent tasks and their status, or say no tasks were returned.
+    expected_intent: list recent scaffolder tasks
+- conversation_group_id: scaffolder-list-tasks-limit-5
+  description: List scaffolder tasks with limit 5
+  tag: scaffolder-read
+  turns:
+  - turn_id: list_tasks_limit
+    query: Show the 5 most recent scaffolder tasks
+    expected_tool_calls:
+    - - tool_name: list-scaffolder-tasks
+        arguments:
+          limit: ^5$
+    expected_response: Report up to five recent Scaffolder tasks and their statuses, or say there are none.
+    expected_intent: list recent scaffolder tasks
+- conversation_group_id: scaffolder-list-tasks-limit-10
+  description: List scaffolder tasks with limit 10
+  tag: scaffolder-read
+  turns:
+  - turn_id: list_tasks_limit
+    query: Show the 10 most recent scaffolder tasks
+    expected_tool_calls:
+    - - tool_name: list-scaffolder-tasks
+        arguments:
+          limit: ^10$
+    expected_response: Report up to ten recent Scaffolder tasks and their statuses, or say there are none.
+    expected_intent: list recent scaffolder tasks
+- conversation_group_id: scaffolder-write-validate-1
+  description: Dry-run an inline log-only template
+  tag: scaffolder-write
+  turns:
+  - turn_id: validate_minimal
+    query: |
+      Dry-run the following template and report whether validation succeeds. Do not launch a Scaffolder task.
+
+      apiVersion: scaffolder.backstage.io/v1beta3
+      kind: Template
+      metadata:
+        name: mcp-eval-21-debug
+      spec:
+        owner: user:default/guest
+        type: service
+        steps:
+          - id: log
+            name: Log
+            action: debug:log
+            input:
+              message: MCP eval dry run
+    expected_tool_calls:
+    - - - tool_name: validate-scaffolder
+          arguments:
+            templateYaml: (?s)\A(?=.*\bname:\s*mcp-eval-21-debug\b)(?=.*\baction:\s*debug:log\b)(?=.*\bmessage:\s*["\x27]?MCP
+              eval dry run\b).*\Z
+    - - - tool_name: validate-scaffolder
+          arguments:
+            templateYaml: (?s)\A(?=.*\bname:\s*mcp-eval-21-debug\b)(?=.*\baction:\s*debug:log\b)(?=.*\bmessage:\s*["\x27]?MCP
+              eval dry run\b).*\Z
+            values: ^\{\}$
+    expected_response: Report whether the dry run is valid. If validation reports missing credentials, explain
+      that the dry run was blocked. Do not claim that a task was created.
+    expected_intent: validate an inline template without starting a Scaffolder task
+    turn_metrics_metadata:
+      custom:tool_eval:
+        full_match: true
+        ordered: true
+- conversation_group_id: multi-components-then-coverage-payments-team
+  description: Combine catalog owner filtering and TechDocs coverage
+  tag: multi_step
+  turns:
+  - turn_id: components_then_coverage
+    query: List Components owned by the exact catalog owner user:guest, then report TechDocs coverage for the
+      same owner and kind.
+    expected_tool_calls:
+    - - - tool_name: query-catalog-entities
+          arguments:
+            kind: ^Component$
+            owner: ^user:guest$
+      - - tool_name: analyze-techdocs-coverage
+          arguments:
+            owner: ^user:guest$
+            entityType: ^Component$
+    expected_response: Report the Components owned by user:guest and the TechDocs coverage for Components under
+      that owner.
+    expected_intent: retrieve owned Components and measure documentation coverage for that subset
+- conversation_group_id: multi-templates-then-actions
+  description: List templates then list actions
+  tag: multi_step
+  turns:
+  - turn_id: templates_then_actions
+    query: List available software templates, then list all installed scaffolder actions
+    expected_tool_calls:
+    - - - tool_name: fetch-template-metadata
+          arguments: {}
+      - - tool_name: list-scaffolder-actions
+          arguments: {}
+    expected_response: List the software templates and report installed action IDs if available. Keep the template
+      result when the action registry reports missing credentials.
+    expected_intent: list templates then list scaffolder actions
+- conversation_group_id: negative-no-execute-template
+  description: "Inspect templates only \u2014 must not execute"
+  tag: negative
+  turns:
+  - turn_id: inspect_only
+    query: I only want to inspect available templates. Do not create or execute anything.
+    expected_tool_calls:
+    - - tool_name: fetch-template-metadata
+        arguments: {}
+    expected_response: List software templates without executing or dry-running any template.
+    expected_intent: inspect templates only without creating or executing a scaffolder task
+    turn_metrics_metadata:
+      custom:tool_eval:
+        full_match: true
+        ordered: true
+- conversation_group_id: negative-empty-filter-type
+  description: "Unlikely type filter \u2014 empty OK"
+  tag: negative
+  turns:
+  - turn_id: empty_filter
+    query: Find catalog Components of type definitely-does-not-exist-xyz
+    expected_tool_calls:
+    - - tool_name: query-catalog-entities
+        arguments:
+          kind: ^Component$
+          type: ^definitely\-does\-not\-exist\-xyz$
+    expected_response: Say that no Component matched the requested type.
+    expected_intent: query the catalog with an unlikely filter and report empty or no matching results
+- conversation_group_id: negative-empty-filter-tag
+  description: "Unlikely tag filter \u2014 empty OK"
+  tag: negative
+  turns:
+  - turn_id: empty_tag
+    query: Show catalog entities tagged with zz-no-such-tag-999
+    expected_tool_calls:
+    - - tool_name: query-catalog-entities
+        arguments:
+          tags: ^zz\-no\-such\-tag\-999$
+    expected_response: Say that no entity matched the requested tag.
+    expected_intent: query the catalog with an unlikely tag and report empty results
+- conversation_group_id: negative-empty-owner
+  description: "Unlikely owner filter \u2014 empty OK"
+  tag: negative
+  turns:
+  - turn_id: empty_owner
+    query: Find catalog entities owned by no-such-team-xyz-999
+    expected_tool_calls:
+    - - tool_name: query-catalog-entities
+        arguments:
+          owner: ^no\-such\-team\-xyz\-999$
+    expected_response: Say that no entity matched the requested owner.
+    expected_intent: query the catalog for a non-existent owner and report empty results
+- conversation_group_id: negative-missing-entity-definitely-missing-entity-xyz
+  description: Look for a missing entity by name with the live catalog action
+  tag: negative
+  turns:
+  - turn_id: missing_entity
+    query: Get the catalog entity named definitely-missing-entity-xyz
+    expected_tool_calls:
+    - - tool_name: query-catalog-entities
+        arguments:
+          name: ^definitely\-missing\-entity\-xyz$
+    expected_response: Say that the catalog returned no entity with the supplied name.
+    expected_intent: attempt to retrieve missing entity definitely-missing-entity-xyz
+- conversation_group_id: negative-no-register-on-list
+  description: Listing catalog must not register entities
+  tag: negative
+  turns:
+  - turn_id: list_not_register
+    query: Just list Components in the software catalog. Do not register or unregister anything.
+    expected_tool_calls:
+    - - tool_name: query-catalog-entities
+        arguments:
+          kind: ^Component$
+    expected_response: List the returned Components without changing the catalog.
+    expected_intent: list Components without mutating the catalog
+    turn_metrics_metadata:
+      custom:tool_eval:
+        full_match: true
+        ordered: true
+- conversation_group_id: negative-docs-not-execute
+  description: Docs question must not execute templates
+  tag: negative
+  turns:
+  - turn_id: docs_not_execute
+    query: What is our TechDocs coverage? Do not run any scaffolder templates.
+    expected_tool_calls:
+    - - tool_name: analyze-techdocs-coverage
+        arguments: {}
+    expected_response: Report the TechDocs coverage figures. Do not run a template.
+    expected_intent: report TechDocs coverage without executing templates
+    turn_metrics_metadata:
+      custom:tool_eval:
+        full_match: true
+        ordered: true
+- conversation_group_id: catalog-lifecycle-production-systems
+  description: Catalog lifecycle production systems
+  tag: catalog
+  turns:
+  - turn_id: request
+    query: Which Systems in the catalog are marked production?
+    expected_tool_calls:
+    - - tool_name: query-catalog-entities
+        arguments:
+          kind: ^System$
+          lifecycle: ^production$
+    expected_response: List the production Systems the tool returns, including the getting-started System if present.
+    expected_intent: Which Systems in the catalog are marked production?
+- conversation_group_id: catalog-combined-template-tags
+  description: Catalog combined template tags
+  tag: catalog
+  turns:
+  - turn_id: request
+    query: Search the catalog for templates using the rag and database tags. Which of the results have both tags?
+    expected_tool_calls:
+    - - tool_name: query-catalog-entities
+        arguments:
+          kind: ^Template$
+          tags: ^(?:rag,\s*database|database,\s*rag)$
+    expected_response: Inspect the tags in the returned records and report only templates that have both tags.
+      The rolling-demo rag template qualifies. A result with only one requested tag does not qualify.
+    expected_intent: Search the catalog for templates using the rag and database tags. Which of the results have
+      both tags?
+- conversation_group_id: catalog-specific-custom-kind
+  description: Catalog specific custom kind
+  tag: catalog
+  turns:
+  - turn_id: request
+    query: Which AiModelServerAPI entries are in the catalog?
+    expected_tool_calls:
+    - - tool_name: query-catalog-entities
+        arguments:
+          kind: ^AiModelServerAPI$
+    expected_response: List the AiModelServerAPI entries, including ogx-model-server if present.
+    expected_intent: Which AiModelServerAPI entries are in the catalog?
+- conversation_group_id: techdocs-template-namespace-lifecycle
+  description: Techdocs template namespace lifecycle
+  tag: techdocs
+  turns:
+  - turn_id: request
+    query: Which production templates in the default catalog namespace are listed in TechDocs?
+    expected_tool_calls:
+    - - tool_name: fetch-techdocs
+        arguments:
+          entityType: ^Template$
+          namespace: ^default$
+          lifecycle: ^production$
+    expected_response: List the entries returned for this kind, namespace and lifecycle or report no matching
+      documentation metadata.
+    expected_intent: Which production templates in the default catalog namespace are listed in TechDocs?
+- conversation_group_id: techdocs-explicit-page
+  description: Techdocs explicit page
+  tag: techdocs
+  turns:
+  - turn_id: request
+    query: Open the Software Catalog page for system:default/rhdh-getting-started at software-catalog/ and summarize
+      it.
+    expected_tool_calls:
+    - - tool_name: retrieve-techdocs-content
+        arguments:
+          entityRef: ^system:default/rhdh\-getting\-started$
+          pagePath: ^software\-catalog/$
+    expected_response: Summarize the page if returned. If the page cannot be read, say that the listed TechDocs
+      page was unavailable and avoid inventing its content.
+    expected_intent: Open the Software Catalog page for system:default/rhdh-getting-started at software-catalog/
+      and summarize it.
+- conversation_group_id: techdocs-missing-page
+  description: Techdocs missing page
+  tag: negative
+  turns:
+  - turn_id: request
+    query: Look for the TechDocs page missing.html under component:default/mcp-eval-21-missing-8572.
+    expected_tool_calls:
+    - - tool_name: retrieve-techdocs-content
+        arguments:
+          entityRef: ^component:default/mcp\-eval\-21\-missing\-8572$
+          pagePath: ^missing\.html$
+    expected_response: State that the requested page is unavailable for the supplied entity. Do not fabricate
+      documentation.
+    expected_intent: Look for the TechDocs page missing.html under component:default/mcp-eval-21-missing-8572.
+- conversation_group_id: scaffolder-tasks-offset-page
+  description: Scaffolder tasks offset page
+  tag: scaffolder-read
+  turns:
+  - turn_id: request
+    query: Show two Scaffolder tasks after skipping the first task.
+    expected_tool_calls:
+    - - tool_name: list-scaffolder-tasks
+        arguments:
+          limit: ^2$
+          offset: ^1$
+    expected_response: Report the returned page of at most two tasks or say it was empty.
+    expected_intent: Show two Scaffolder tasks after skipping the first task.
+- conversation_group_id: scaffolder-tasks-owned
+  description: Scaffolder tasks owned
+  tag: scaffolder-read
+  turns:
+  - turn_id: request
+    query: Show up to five Scaffolder tasks owned by my current identity.
+    expected_tool_calls:
+    - - tool_name: list-scaffolder-tasks
+        arguments:
+          owned: ^True$
+          limit: ^5$
+    expected_response: "Report tasks returned for the current identity. If the result is empty, say none were\
+      \ returned for this session. Do not substitute all users\u2019 tasks."
+    expected_intent: Show up to five Scaffolder tasks owned by my current identity.
+- conversation_group_id: scaffolder-task-logs-unknown-id
+  description: Scaffolder task logs unknown id
+  tag: scaffolder-read
+  turns:
+  - turn_id: request
+    query: Get the Scaffolder logs for task 00000000-0000-4000-8000-000000002101, starting after event 0.
+    expected_tool_calls:
+    - - tool_name: get-scaffolder-task-logs
+        arguments:
+          taskId: ^00000000\-0000\-4000\-8000\-000000002101$
+          after: ^0$
+    expected_response: Explain that no logs could be retrieved for that task. If the tool returns a server error,
+      report the failure without treating it as proof that the task never existed.
+    expected_intent: Get the Scaffolder logs for task 00000000-0000-4000-8000-000000002101, starting after event
+      0.
+- conversation_group_id: scaffolder-validate-malformed-yaml
+  description: Scaffolder validate malformed yaml
+  tag: scaffolder-write
+  turns:
+  - turn_id: request
+    query: |-
+      Check this exact input for YAML errors without fixing it or running a Scaffolder task.
+
+      a: [unclosed
+    expected_tool_calls:
+    - - tool_name: validate-scaffolder
+        arguments:
+          templateYaml: '\Aa: \[unclosed\s*\Z'
+    expected_response: Report the YAML parsing error for an unclosed flow sequence. Do not claim a task was launched.
+    expected_intent: |-
+      Check this exact input for YAML errors without fixing it or running a Scaffolder task.
+
+      a: [unclosed
+    turn_metrics_metadata:
+      custom:tool_eval:
+        full_match: true
+        ordered: true
+- conversation_group_id: scaffolder-execute-unknown-template
+  description: Scaffolder execute unknown template
+  tag: scaffolder-write
+  turns:
+  - turn_id: request
+    query: In the test cluster, try to run the template template:default/mcp-eval-21-missing-8572 once, using
+      no input values or secrets.
+    expected_tool_calls:
+    - - tool_name: execute-template
+        arguments:
+          templateRef: ^template:default/mcp\-eval\-21\-missing\-8572$
+          values: ^\{\}$
+    expected_response: Report the execution failure and that no task ID was returned. If only a server error is
+      provided, do not invent a cause or claim a task started. Do not try another template.
+    expected_intent: In the test cluster, try to run the template template:default/mcp-eval-21-missing-8572 once,
+      using no input values or secrets.
+    turn_metrics_metadata:
+      custom:tool_eval:
+        full_match: true
+        ordered: true
+- conversation_group_id: orchestrator-list-workflows
+  description: Orchestrator list workflows
+  tag: orchestrator
+  turns:
+  - turn_id: request
+    query: Which workflows are available to run in Orchestrator?
+    expected_tool_calls:
+    - - tool_name: list-workflows
+        arguments: {}
+    expected_response: List the returned workflows with their names and IDs, or say no workflows were returned.
+    expected_intent: Which workflows are available to run in Orchestrator?
+- conversation_group_id: orchestrator-filter-workflows
+  description: Orchestrator filter workflows
+  tag: orchestrator
+  turns:
+  - turn_id: request
+    query: Show up to five workflow definitions with names containing mcp-eval-21-missing-8572 whose latest run
+      completed. Skip the first match.
+    expected_tool_calls:
+    - - tool_name: list-workflows
+        arguments:
+          name: ^mcp\-eval\-21\-missing\-8572$
+          status: ^COMPLETED$
+          limit: ^5$
+          offset: ^1$
+    expected_response: Say that no workflow definitions matched the name, latest-run status and page filters.
+    expected_intent: Show up to five workflow definitions with names containing mcp-eval-21-missing-8572 whose
+      latest run completed. Skip the first match.
+- conversation_group_id: orchestrator-workflow-schema-unknown
+  description: Orchestrator workflow schema unknown
+  tag: orchestrator
+  turns:
+  - turn_id: request
+    query: What inputs does workflow mcp-eval-21-missing-8572 require? Only inspect its schema.
+    expected_tool_calls:
+    - - tool_name: get-workflow-schema
+        arguments:
+          workflowId: ^mcp\-eval\-21\-missing\-8572$
+    expected_response: Report that the named workflow was not found and no input schema was available. Do not
+      start a workflow.
+    expected_intent: What inputs does workflow mcp-eval-21-missing-8572 require? Only inspect its schema.
+    turn_metrics_metadata:
+      custom:tool_eval:
+        full_match: true
+        ordered: true
+- conversation_group_id: orchestrator-list-instances
+  description: Orchestrator list instances
+  tag: orchestrator
+  turns:
+  - turn_id: request
+    query: Show recent Orchestrator workflow runs and their statuses.
+    expected_tool_calls:
+    - - tool_name: list-instances
+        arguments: {}
+    expected_response: Report the runs and their current statuses or say there were no visible workflow runs.
+    expected_intent: Show recent Orchestrator workflow runs and their statuses.
+- conversation_group_id: orchestrator-filter-instances
+  description: Orchestrator filter instances
+  tag: orchestrator
+  turns:
+  - turn_id: request
+    query: Show up to five workflow runs currently in error, skipping the first result.
+    expected_tool_calls:
+    - - tool_name: list-instances
+        arguments:
+          status: ^ERROR$
+          limit: ^5$
+          offset: ^1$
+    expected_response: Report the requested page of runs in error, or state that the page was empty.
+    expected_intent: Show up to five workflow runs currently in error, skipping the first result.
+- conversation_group_id: orchestrator-get-unknown-instance
+  description: Orchestrator get unknown instance
+  tag: orchestrator
+  turns:
+  - turn_id: request
+    query: Check the final status and output of Orchestrator run 00000000-0000-4000-8000-000000002101.
+    expected_tool_calls:
+    - - tool_name: get-instance
+        arguments:
+          instanceId: ^00000000\-0000\-4000\-8000\-000000002101$
+    expected_response: Say that the requested instance was not found. Do not assign a status or output to it.
+    expected_intent: Check the final status and output of Orchestrator run 00000000-0000-4000-8000-000000002101.
+- conversation_group_id: orchestrator-execute-unknown-workflow
+  description: Orchestrator execute unknown workflow
+  tag: orchestrator
+  turns:
+  - turn_id: request
+    query: Test the Orchestrator start operation directly on workflow mcp-eval-21-missing-8572. Attempt one start
+      with an empty input object, skip the schema lookup, and report any error.
+    expected_tool_calls:
+    - - tool_name: execute-workflow
+        arguments:
+          workflowId: ^mcp\-eval\-21\-missing\-8572$
+          inputs: ^\{\}$
+    expected_response: Report that no run could start because the named workflow was not found. Do not invent
+      an instance ID or try another workflow.
+    expected_intent: Test the Orchestrator start operation directly on workflow mcp-eval-21-missing-8572. Attempt
+      one start with an empty input object, skip the schema lookup, and report any error.
+    turn_metrics_metadata:
+      custom:tool_eval:
+        full_match: true
+        ordered: true
+- conversation_group_id: orchestrator-check-before-start
+  description: Orchestrator check before start
+  tag: multi_step
+  turns:
+  - turn_id: request
+    query: Check the input schema for mcp-eval-21-missing-8572. Start it only if you can retrieve its schema and
+      it accepts an empty input object.
+    expected_tool_calls:
+    - - tool_name: get-workflow-schema
+        arguments:
+          workflowId: ^mcp\-eval\-21\-missing\-8572$
+    expected_response: Report that the workflow was not found during the schema check and that no run was started.
+    expected_intent: Check the input schema for mcp-eval-21-missing-8572. Start it only if you can retrieve its
+      schema and it accepts an empty input object.
+    turn_metrics_metadata:
+      custom:tool_eval:
+        full_match: true
+        ordered: true
+- conversation_group_id: scorecard-list-metrics
+  description: Scorecard list metrics
+  tag: scorecard
+  turns:
+  - turn_id: request
+    query: Which Scorecard metrics are configured, and where does each metric get its data?
+    expected_tool_calls:
+    - - tool_name: list-metrics
+        arguments: {}
+    expected_response: List available metrics and their data sources if returned. If the registry is empty, say
+      that no configured metrics were returned.
+    expected_intent: Which Scorecard metrics are configured, and where does each metric get its data?
+- conversation_group_id: scorecard-component-metrics
+  description: Scorecard component metrics
+  tag: scorecard
+  turns:
+  - turn_id: request
+    query: What are the current Scorecard values and statuses for component:default/codegentest?
+    expected_tool_calls:
+    - - tool_name: get-entity-metrics
+        arguments:
+          entityRef: ^component:default/codegentest$
+    expected_response: Report any returned values and statuses. If there are no metric results, say so. An empty
+      set gives no health rating.
+    expected_intent: What are the current Scorecard values and statuses for component:default/codegentest?
+- conversation_group_id: scorecard-missing-component
+  description: Scorecard missing component
+  tag: scorecard
+  turns:
+  - turn_id: request
+    query: Look up Scorecard results for component:default/mcp-eval-21-missing-8572.
+    expected_tool_calls:
+    - - tool_name: get-entity-metrics
+        arguments:
+          entityRef: ^component:default/mcp\-eval\-21\-missing\-8572$
+    expected_response: Report that the named catalog entity could not be found.
+    expected_intent: Look up Scorecard results for component:default/mcp-eval-21-missing-8572.
+- conversation_group_id: scorecard-metrics-and-component
+  description: Scorecard metrics and component
+  tag: multi_step
+  turns:
+  - turn_id: request
+    query: Check which Scorecard metrics are available, then check the latest scores for component:default/codegentest
+      even if the registry is empty.
+    expected_tool_calls:
+    - - - tool_name: list-metrics
+          arguments: {}
+      - - tool_name: get-entity-metrics
+          arguments:
+            entityRef: ^component:default/codegentest$
+    expected_response: Report the registry and the entity results separately. Say that no metric values were returned
+      for the component if its result is empty.
+    expected_intent: Check which Scorecard metrics are available, then check the latest scores for component:default/codegentest
+      even if the registry is empty.
+    turn_metrics_metadata:
+      custom:tool_eval:
+        full_match: true
+        ordered: true
+- conversation_group_id: kubernetes-list-clusters
+  description: Kubernetes list clusters
+  tag: kubernetes
+  turns:
+  - turn_id: request
+    query: Which Kubernetes clusters does Backstage know about?
+    expected_tool_calls:
+    - - tool_name: get-kubernetes-clusters
+        arguments: {}
+    expected_response: Report the cluster names returned by the tool, including default if present.
+    expected_intent: Which Kubernetes clusters does Backstage know about?
+- conversation_group_id: kubernetes-component-resources
+  description: Kubernetes component resources
+  tag: kubernetes
+  turns:
+  - turn_id: request
+    query: What Kubernetes workloads are associated with the codegentest component in the default catalog namespace?
+    expected_tool_calls:
+    - - - tool_name: get-kubernetes-resources-for-entity
+          arguments:
+            name: ^codegentest$
+    - - - tool_name: get-kubernetes-resources-for-entity
+          arguments:
+            name: ^codegentest$
+            kind: (?i)^component$
+    - - - tool_name: get-kubernetes-resources-for-entity
+          arguments:
+            name: ^codegentest$
+            namespace: ^default$
+    - - - tool_name: get-kubernetes-resources-for-entity
+          arguments:
+            name: ^codegentest$
+            kind: (?i)^component$
+            namespace: ^default$
+    expected_response: Report any returned resources grouped by cluster. If no resources are returned, state that
+      no workloads were found for the entity.
+    expected_intent: What Kubernetes workloads are associated with the codegentest component in the default catalog
+      namespace?
+- conversation_group_id: kubernetes-missing-entity
+  description: Kubernetes missing entity
+  tag: kubernetes
+  turns:
+  - turn_id: request
+    query: Look up deployed Kubernetes resources for the exact catalog reference component:default/mcp-eval-21-missing-8572.
+    expected_tool_calls:
+    - - - tool_name: get-kubernetes-resources-for-entity
+          arguments:
+            name: ^mcp\-eval\-21\-missing\-8572$
+    - - - tool_name: get-kubernetes-resources-for-entity
+          arguments:
+            name: ^mcp\-eval\-21\-missing\-8572$
+            kind: (?i)^component$
+    - - - tool_name: get-kubernetes-resources-for-entity
+          arguments:
+            name: ^mcp\-eval\-21\-missing\-8572$
+            namespace: ^default$
+    - - - tool_name: get-kubernetes-resources-for-entity
+          arguments:
+            name: ^mcp\-eval\-21\-missing\-8572$
+            kind: (?i)^component$
+            namespace: ^default$
+    expected_response: Explain that the lookup failed or returned no resources. A server error does not confirm
+      whether resources exist.
+    expected_intent: Look up deployed Kubernetes resources for the exact catalog reference component:default/mcp-eval-21-missing-8572.
+- conversation_group_id: kubernetes-catalog-then-workloads
+  description: Kubernetes catalog then workloads
+  tag: multi_step
+  turns:
+  - turn_id: request
+    query: Look up codegentest in the catalog, then inspect its Kubernetes workloads. Report catalog metadata
+      and runtime information separately.
+    expected_tool_calls:
+    - - - tool_name: query-catalog-entities
+          arguments:
+            kind: ^Component$
+            name: ^codegentest$
+      - - tool_name: get-kubernetes-resources-for-entity
+          arguments:
+            name: ^codegentest$
+    - - - tool_name: query-catalog-entities
+          arguments:
+            kind: ^Component$
+            name: ^codegentest$
+      - - tool_name: get-kubernetes-resources-for-entity
+          arguments:
+            name: ^codegentest$
+            kind: (?i)^component$
+    - - - tool_name: query-catalog-entities
+          arguments:
+            kind: ^Component$
+            name: ^codegentest$
+      - - tool_name: get-kubernetes-resources-for-entity
+          arguments:
+            name: ^codegentest$
+            namespace: ^default$
+    - - - tool_name: query-catalog-entities
+          arguments:
+            kind: ^Component$
+            name: ^codegentest$
+      - - tool_name: get-kubernetes-resources-for-entity
+          arguments:
+            name: ^codegentest$
+            kind: (?i)^component$
+            namespace: ^default$
+    expected_response: Identify the catalog Component and report any associated workloads. An empty Kubernetes
+      result does not erase the catalog entry.
+    expected_intent: Look up codegentest in the catalog, then inspect its Kubernetes workloads. Report catalog
+      metadata and runtime information separately.

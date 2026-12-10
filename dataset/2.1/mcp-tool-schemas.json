@@ -1,0 +1,636 @@
+{
+  "query-catalog-entities": {
+    "name": "query-catalog-entities",
+    "description": "Search and retrieve catalog entities from the Backstage server.\n\nList all Backstage entities such as Components, Systems, Resources, APIs, Locations, Users, and Groups. \nBy default, results are returned in JSON array format, where each entry in the JSON array is an entity with the following fields: 'name', 'description','type', 'owner', 'tags', 'dependsOn' and 'kind'.\nSetting 'verbose' to true will return the full Backstage entity objects, but should only be used if the reduced output is not sufficient, as this will significantly impact context usage (especially on smaller models).\nNote: 'type' can only be filtered on if a specified entity 'kind' is also specified.\n\nExample invocations and the output from those invocations:\n  # Find all Resources of type storage\n  query-catalog-entities kind:Resource type:storage\n  Output: {\n  \"entities\": [\n    {\n      \"name\": \"ibm-granite-s3-bucket\",\n      \"kind\": \"Resource\",\n      \"type\": \"storage\",\n      \"tags\": [\n        \"genai\",\n        \"ibm\",\n        \"llm\",\n        \"granite\",\n        \"conversational\",\n        \"task-text-generation\"\n      ]\n    }\n  ]\n\n\n",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "description": "Filter entities by kind (e.g., Component, API, System)"
+        },
+        "type": {
+          "type": "string",
+          "description": "Filter entities by type (e.g., ai-model, library, website)."
+        },
+        "name": {
+          "type": "string",
+          "description": "Filter entities by name"
+        },
+        "owner": {
+          "type": "string",
+          "description": "Filter entities by owner (e.g., team-platform, user:john.doe)"
+        },
+        "lifecycle": {
+          "type": "string",
+          "description": "Filter entities by lifecycle (e.g., production, staging, development)"
+        },
+        "tags": {
+          "type": "string",
+          "description": "Filter entities by tags as comma-separated values (e.g., \"genai,ibm,llm,granite,conversational,task-text-generation\")"
+        },
+        "verbose": {
+          "type": "boolean",
+          "description": "If true, returns the full Backstage Entity object from the API rather than the shortened output."
+        }
+      },
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "annotations": {
+      "title": "Fetch Catalog Entities",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    }
+  },
+  "fetch-techdocs": {
+    "name": "fetch-techdocs",
+    "description": "Search and retrieve all TechDoc entities from the Backstage Server\n\n      List all Backstage entities with techdocs. Results are returned in JSON array format, where each\n      entry includes entity details and TechDocs metadata, like last update timestamp and build information.\n\n      Example invocations and the output from those invocations:\n        Output: {\n          \"entities\": [\n            {\n              \"name\": \"developer-model-service\",\n              \"title\": \"Developer Model Service\",\n              \"tags\": [\n                \"genai\",\n                \"ibm-granite\"\n              ],\n              \"description\": \"A description\",\n              \"owner\": \"user:default/exampleuser\",\n              \"lifecycle\": \"experimental\",\n              \"namespace\": \"default\",\n              \"kind\": \"Component\",\n              \"techDocsUrl\": \"https://backstage.example.com/docs/default/component/developer-model-service\",\n              \"metadataUrl\": \"https://backstage.example.com/api/techdocs/default/component/developer-model-service\",\n              \"metadata\": {\n                \"lastUpdated\": \"2024-01-15T10:30:00Z\",\n                \"buildTimestamp\": 1705313400,\n                \"siteName\": \"Developer Model Service Docs\",\n                \"siteDescription\": \"Documentation for the developer model service\"\n              }\n            }\n          ]\n        }\n      }\n",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entityType": {
+          "type": "string",
+          "description": "Filter by entity type (e.g., Component, API, System)"
+        },
+        "namespace": {
+          "type": "string",
+          "description": "Filter by namespace"
+        },
+        "owner": {
+          "type": "string",
+          "description": "Filter by owner (e.g., team-platform, user:john.doe)"
+        },
+        "lifecycle": {
+          "type": "string",
+          "description": "Filter by lifecycle (e.g., production, staging, development)"
+        },
+        "tags": {
+          "type": "string",
+          "description": "Filter by tags as comma-separated values (e.g., \"genai,frontend,api\")"
+        }
+      },
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "annotations": {
+      "title": "Fetch TechDoc Entities",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    }
+  },
+  "analyze-techdocs-coverage": {
+    "name": "analyze-techdocs-coverage",
+    "description": "Analyze documentation coverage across Backstage entities to understand what percentage of entities have TechDocs available.\n\n      It calculates the percentage of entities that have TechDocs configured, helping identify documentation gaps and improve overall documentation coverage.\n\n      Example output:\n      {\n        \"totalEntities\": 150,\n        \"entitiesWithDocs\": 95,\n        \"coveragePercentage\": 63.3\n      }\n\n      Supports filtering by entity type, namespace, owner, lifecycle, and tags to analyze coverage for specific subsets of entities.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entityType": {
+          "type": "string",
+          "description": "Filter by entity type (e.g., Component, API, System)"
+        },
+        "namespace": {
+          "type": "string",
+          "description": "Filter by namespace"
+        },
+        "owner": {
+          "type": "string",
+          "description": "Filter by owner (e.g., team-platform, user:john.doe)"
+        },
+        "lifecycle": {
+          "type": "string",
+          "description": "Filter by lifecycle (e.g., production, staging, development)"
+        },
+        "tags": {
+          "type": "string",
+          "description": "Filter by tags as comma-separated values (e.g., \"genai,frontend,api\")"
+        }
+      },
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "annotations": {
+      "title": "Analyze TechDocs Coverage",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    }
+  },
+  "retrieve-techdocs-content": {
+    "name": "retrieve-techdocs-content",
+    "description": "Retrieve the actual TechDocs content for a specific entity and optional page.\n\n      This tool allows AI clients to access documentation content for specific catalog entities.\n      You can retrieve the main documentation page or specific pages within the entity's documentation.\n\n      Example invocations and expected responses:\n        Input: {\n          \"entityRef\": \"component:default/developer-model-service\",\n          \"pagePath\": \"index.html\"\n        }\n\n        Output: {\n          \"entityRef\": \"component:default/developer-model-service\",\n          \"name\": \"developer-model-service\",\n          \"title\": \"Developer Model Service\",\n          \"kind\": \"component\",\n          \"namespace\": \"default\",\n          \"content\": \"Developer Model Service Documentation\n\nWelcome to the service...\",\n          \"pageTitle\": \"Developer Model Service Documentation\",\n          \"path\": \"index.html\",\n          \"contentType\": \"text\",\n          \"lastModified\": \"2024-01-15T10:30:00Z\",\n          \"metadata\": {\n            \"lastUpdated\": \"2024-01-15T10:30:00Z\",\n            \"buildTimestamp\": 1705313400,\n            \"siteName\": \"Developer Model Service Docs\"\n          }\n        }\n\n      Note: HTML files are automatically converted to plain text for better readability and AI processing.\n      Supports retrieving specific pages by providing pagePath parameter (e.g., \"api/endpoints.html\", \"guides/setup.md\").",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entityRef": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Entity reference in format kind:namespace/name (e.g., component:default/my-service)"
+        },
+        "pagePath": {
+          "type": "string",
+          "description": "Optional path to specific page within the documentation (defaults to index.html)"
+        }
+      },
+      "required": [
+        "entityRef"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "annotations": {
+      "title": "Retrieve TechDocs Content",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    }
+  },
+  "fetch-template-metadata": {
+    "name": "fetch-template-metadata",
+    "description": "Search and retrieve Software Template metadata from the Backstage catalog.\n\nThis tool retrieves Backstage Software Templates with their configuration details including parameters and steps. \nIt can be called without filters to list all templates, or filtered by name, title, or uid to find specific templates.\nFor additional information related to the fetched Software Template metadata, you can call an available Tech Docs retrieval tool to receive the documentation\nfor the Templates as well.\n\nReturns template-specific fields including:\n- Basic metadata (name, tags, labels, description, owner)\n- Template parameters (as JSON string)\n- Template steps/workflow (as JSON string)\n\nWhen to use this tool:\n- List all available Software Templates\n- Search for templates by name, title, or unique identifier\n- Get template configuration details (parameters, steps)\n",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Filter Template by name"
+        },
+        "title": {
+          "type": "string",
+          "description": "Filter Template by Title."
+        },
+        "uid": {
+          "type": "string",
+          "description": "Filter Template by Unique Identifier."
+        }
+      },
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "annotations": {
+      "title": "Fetch Software Template Metadata",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    }
+  },
+  "list-scaffolder-tasks": {
+    "name": "list-scaffolder-tasks",
+    "description": "\nThis allows you to list scaffolder tasks that have been created.\nEach task has a unique id, specification, and status (one of open, processing, completed, failed, cancelled, stale).\nEach task also has timestamps relating to when the task was created and updated.\nSet owned to true to return only tasks created by the current user; omit or set to false for all tasks the credentials can see.\nPagination is supported via limit and offset.\n    ",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "owned": {
+          "type": "boolean",
+          "default": false,
+          "description": "If true, return only tasks created by the current user. Requires a user identity."
+        },
+        "limit": {
+          "type": "number",
+          "description": "The maximum number of tasks to return for pagination"
+        },
+        "offset": {
+          "type": "number",
+          "description": "The offset to start from for pagination"
+        }
+      },
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "annotations": {
+      "title": "List Scaffolder Tasks",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    }
+  },
+  "get-scaffolder-task-logs": {
+    "name": "get-scaffolder-task-logs",
+    "description": "\nRetrieve the log events for a scaffolder task.\nEach log event has a type (log, completion, cancelled, or recovered), a body containing a message and optional step ID and status.\nUse the after parameter to fetch only events after a specific event ID for incremental polling.\n    ",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "taskId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The ID of the scaffolder task"
+        },
+        "after": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Return only log events after this event ID for incremental polling"
+        }
+      },
+      "required": [
+        "taskId"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "annotations": {
+      "title": "Get Scaffolder Task Logs",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    }
+  },
+  "list-scaffolder-actions": {
+    "name": "list-scaffolder-actions",
+    "description": "Lists all installed Scaffolder actions.\nEach action includes:\n- id: The action identifier\n- description: What the action does\n- schema: Input and output JSON schemas\n- examples: Usage examples (if available)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false,
+      "description": "No input is required",
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "annotations": {
+      "title": "List Scaffolder Actions",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    }
+  },
+  "validate-scaffolder": {
+    "name": "validate-scaffolder",
+    "description": "Validates a scaffolder template by dry-running it.\nThis action:\n- Calls scaffolderClient.dryRun() to validate and dry-run template.\n- Returns success with execution logs or errors for validation failures",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "templateYaml": {
+          "type": "string",
+          "description": "The YAML content of the scaffolder template to validate"
+        },
+        "values": {
+          "type": "object",
+          "additionalProperties": {},
+          "description": "Input values for template parameters (default: {})"
+        },
+        "files": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "description": "File path relative to template root"
+              },
+              "content": {
+                "type": "string",
+                "description": "file content"
+              }
+            },
+            "required": [
+              "path",
+              "content"
+            ],
+            "additionalProperties": false
+          },
+          "description": "files required for running the template"
+        }
+      },
+      "required": [
+        "templateYaml"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "annotations": {
+      "title": "Validate Scaffolder Template",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    }
+  },
+  "execute-template": {
+    "name": "execute-template",
+    "description": "Executes a Scaffolder template with its template ref and input parameter values.\nThe template is run using the credentials provided to this action, and respects any RBAC permissions associated with those credentials.\nReturns a taskId that can be used to track execution progress.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "templateRef": {
+          "type": "string",
+          "description": "The template entity reference to execute, e.g. \"template:default/my-template\""
+        },
+        "values": {
+          "type": "object",
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              },
+              {
+                "type": "array",
+                "items": {}
+              },
+              {
+                "type": "object",
+                "additionalProperties": {}
+              }
+            ]
+          },
+          "description": "Input parameter values required by the template. Collect all required template parameters from the user before calling this action."
+        },
+        "secrets": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Optional secrets to pass to the template execution."
+        }
+      },
+      "required": [
+        "templateRef",
+        "values"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "annotations": {
+      "title": "Execute Scaffolder Template",
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": false
+    }
+  },
+  "get-instance": {
+    "name": "get-instance",
+    "description": "Fetch a single Orchestrator workflow run (instance) by its instance ID, returning its workflow name, status, start time, end time, and output data.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "instanceId": {
+          "type": "string",
+          "description": "The workflow instance (process) ID to fetch"
+        }
+      },
+      "required": [
+        "instanceId"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "annotations": {
+      "title": "Get Workflow Instance",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false
+    }
+  },
+  "list-workflows": {
+    "name": "list-workflows",
+    "description": "List the Orchestrator workflow definitions visible to the caller, optionally filtered by name (case-insensitive substring match) and/or the workflow's last run status.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Filter workflows whose name contains this substring (case-insensitive)"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "ACTIVE",
+            "COMPLETED",
+            "ABORTED",
+            "SUSPENDED",
+            "ERROR",
+            "PENDING"
+          ],
+          "description": "Filter workflows by their last run's status"
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100,
+          "description": "Maximum number of workflows to return (1-100, default 50)"
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Number of workflows to skip, for paging through results (default 0)"
+        }
+      },
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "annotations": {
+      "title": "List Workflows",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false
+    }
+  },
+  "get-workflow-schema": {
+    "name": "get-workflow-schema",
+    "description": "Fetch the input JSON schema (required and optional parameters) for an Orchestrator workflow definition. Call this before execute-workflow to learn what inputs the workflow accepts.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "workflowId": {
+          "type": "string",
+          "description": "The workflow definition ID to fetch the schema for"
+        }
+      },
+      "required": [
+        "workflowId"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "annotations": {
+      "title": "Get Workflow Input Schema",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false
+    }
+  },
+  "execute-workflow": {
+    "name": "execute-workflow",
+    "description": "Execute (start a run of) an Orchestrator workflow with the given inputs, returning the new instance ID and its initial status. Call get-workflow-schema first to learn what inputs the workflow expects.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "workflowId": {
+          "type": "string",
+          "description": "The workflow definition ID to execute"
+        },
+        "inputs": {
+          "type": "object",
+          "additionalProperties": {},
+          "description": "The workflow's input parameters, validated against its input schema (see get-workflow-schema)"
+        }
+      },
+      "required": [
+        "workflowId",
+        "inputs"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "annotations": {
+      "title": "Execute Workflow",
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": false
+    }
+  },
+  "list-instances": {
+    "name": "list-instances",
+    "description": "List Orchestrator workflow runs (instances) visible to the caller, optionally filtered by status. Callers without the 'orchestrator.instanceAdminView' permission only see instances they initiated themselves.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "ACTIVE",
+            "COMPLETED",
+            "ABORTED",
+            "SUSPENDED",
+            "ERROR",
+            "PENDING"
+          ],
+          "description": "Filter instances by their current status"
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100,
+          "description": "Maximum number of instances to return (1-100, default 50)"
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Number of instances to skip, for paging through results (default 0)"
+        }
+      },
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "annotations": {
+      "title": "List Workflow Instances",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false
+    }
+  },
+  "get-entity-metrics": {
+    "name": "get-entity-metrics",
+    "description": "Returns the latest scorecard metric values for a catalog entity. Provide the entity reference (e.g. \"component:default/my-service\") to retrieve all scored metrics with their current values, thresholds, and statuses.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entityRef": {
+          "type": "string",
+          "description": "Entity reference in \"kind:namespace/name\" format, e.g. \"component:default/my-service\""
+        }
+      },
+      "required": [
+        "entityRef"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "annotations": {
+      "title": "Get Entity Metrics",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false
+    }
+  },
+  "list-metrics": {
+    "name": "list-metrics",
+    "description": "Lists all available scorecard metrics and their datasources. Use this to discover which metrics are configured before querying entity-specific values with get-entity-metrics.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "annotations": {
+      "title": "List Metrics",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false
+    }
+  },
+  "get-kubernetes-clusters": {
+    "name": "get-kubernetes-clusters",
+    "description": "\nLists all Kubernetes clusters registered with this Backstage instance.\n\nEach cluster entry includes its internal `name` (the identifier used in other actions and config),\nan optional human-readable `title`, and an optional `dashboardUrl`. Use this to discover which\nclusters exist before looking up resources on a specific cluster.\n    ",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "annotations": {
+      "title": "Get Kubernetes Clusters",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    }
+  },
+  "get-kubernetes-resources-for-entity": {
+    "name": "get-kubernetes-resources-for-entity",
+    "description": "\nFetches all Kubernetes resources associated with a Backstage catalog entity across all registered clusters.\n\nResults are grouped by cluster under `items`. Each entry includes the cluster info, resources grouped\nby type (e.g. deployments, pods, services), pod metrics (if metrics-server is installed), and any errors.\nUse this to inspect the live Kubernetes state of a service, such as rollout status, pod health, or replica counts.\n    ",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The name of the catalog entity."
+        },
+        "kind": {
+          "type": "string",
+          "description": "The kind of the catalog entity. Defaults to \"Component\" if omitted."
+        },
+        "namespace": {
+          "type": "string",
+          "description": "The namespace of the catalog entity. Defaults to \"default\" if omitted."
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "annotations": {
+      "title": "Get Kubernetes Resources for Entity",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    }
+  }
+}
