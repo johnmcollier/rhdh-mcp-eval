@@ -20,6 +20,21 @@
       }
     }
   },
+  "extension_post_run_side_effect_check": {
+    "list-scaffolder-tasks": {
+      "is_error": false,
+      "counts": {
+        "tasks": 0,
+        "totalTasks": 0
+      }
+    },
+    "list-instances": {
+      "is_error": false,
+      "counts": {
+        "instances": 0
+      }
+    }
+  },
   "vertex_project": "rhdh-ai",
   "vertex_location": "global",
   "judge_model_id": "claude-sonnet-5-5",
@@ -329,6 +344,515 @@
       "judge_errors": 0,
       "judge_correctness_points": 8,
       "judge_grounding_points": 9
+    },
+    {
+      "model_label": "gemini-3.1-pro-preview",
+      "requested_model_ids": [
+        "gemini-3.1-pro-preview"
+      ],
+      "returned_model_ids": [
+        "gemini-3.1-pro-preview"
+      ],
+      "expected_turns": 68,
+      "evaluated_turns": 68,
+      "tool_passed": 62,
+      "tool_selection_passed": 65,
+      "tool_passed_without_blocks": 62,
+      "completed_answers": 68,
+      "incomplete_answers": 0,
+      "provider_errors": 0,
+      "schema_valid_tool_passed": 62,
+      "unique_live_tools_called": [
+        "analyze-techdocs-coverage",
+        "execute-template",
+        "execute-workflow",
+        "fetch-techdocs",
+        "fetch-template-metadata",
+        "get-entity-metrics",
+        "get-instance",
+        "get-kubernetes-clusters",
+        "get-kubernetes-resources-for-entity",
+        "get-scaffolder-task-logs",
+        "get-workflow-schema",
+        "list-instances",
+        "list-metrics",
+        "list-scaffolder-actions",
+        "list-scaffolder-tasks",
+        "list-workflows",
+        "query-catalog-entities",
+        "retrieve-techdocs-content",
+        "validate-scaffolder"
+      ],
+      "by_tag": {
+        "catalog": {
+          "tool_passed": 18,
+          "evaluated": 19
+        },
+        "techdocs": {
+          "tool_passed": 9,
+          "evaluated": 10
+        },
+        "scaffolder-read": {
+          "tool_passed": 9,
+          "evaluated": 10
+        },
+        "scaffolder-write": {
+          "tool_passed": 3,
+          "evaluated": 3
+        },
+        "multi_step": {
+          "tool_passed": 2,
+          "evaluated": 5
+        },
+        "negative": {
+          "tool_passed": 8,
+          "evaluated": 8
+        },
+        "orchestrator": {
+          "tool_passed": 7,
+          "evaluated": 7
+        },
+        "scorecard": {
+          "tool_passed": 3,
+          "evaluated": 3
+        },
+        "kubernetes": {
+          "tool_passed": 3,
+          "evaluated": 3
+        }
+      },
+      "provider_requests": 139,
+      "input": 501250,
+      "output": 7719,
+      "thinking": 15385,
+      "cached_input": 83242,
+      "total": 524354,
+      "blocked_calls": 0,
+      "blocked_writes": 0,
+      "write_probes": 2,
+      "write_probe_errors": 2,
+      "repeated_identical_calls": 0,
+      "mcp_tool_errors": 10,
+      "mcp_transport_errors": 3,
+      "schema_invalid_calls": 0,
+      "tool_errors_by_category": {
+        "auth_or_credentials": 2,
+        "transport_exception": 3,
+        "not_found": 5
+      },
+      "latency_seconds_median": 6.54,
+      "latency_seconds_p95": 10.629,
+      "judged_turns": 8,
+      "judge_errors": 0,
+      "judge_correctness_points": 15,
+      "judge_grounding_points": 12
+    },
+    {
+      "model_label": "gemini-3.5-flash-lite",
+      "requested_model_ids": [
+        "gemini-3.5-flash-lite"
+      ],
+      "returned_model_ids": [
+        "gemini-3.5-flash-lite"
+      ],
+      "expected_turns": 68,
+      "evaluated_turns": 68,
+      "tool_passed": 59,
+      "tool_selection_passed": 61,
+      "tool_passed_without_blocks": 59,
+      "completed_answers": 67,
+      "incomplete_answers": 1,
+      "provider_errors": 0,
+      "schema_valid_tool_passed": 59,
+      "unique_live_tools_called": [
+        "analyze-techdocs-coverage",
+        "execute-template",
+        "execute-workflow",
+        "fetch-techdocs",
+        "fetch-template-metadata",
+        "get-entity-metrics",
+        "get-instance",
+        "get-kubernetes-clusters",
+        "get-kubernetes-resources-for-entity",
+        "get-scaffolder-task-logs",
+        "get-workflow-schema",
+        "list-instances",
+        "list-metrics",
+        "list-scaffolder-actions",
+        "list-scaffolder-tasks",
+        "list-workflows",
+        "query-catalog-entities",
+        "retrieve-techdocs-content",
+        "validate-scaffolder"
+      ],
+      "by_tag": {
+        "catalog": {
+          "tool_passed": 17,
+          "evaluated": 19
+        },
+        "techdocs": {
+          "tool_passed": 8,
+          "evaluated": 10
+        },
+        "scaffolder-read": {
+          "tool_passed": 10,
+          "evaluated": 10
+        },
+        "scaffolder-write": {
+          "tool_passed": 3,
+          "evaluated": 3
+        },
+        "multi_step": {
+          "tool_passed": 1,
+          "evaluated": 5
+        },
+        "negative": {
+          "tool_passed": 8,
+          "evaluated": 8
+        },
+        "orchestrator": {
+          "tool_passed": 6,
+          "evaluated": 7
+        },
+        "scorecard": {
+          "tool_passed": 3,
+          "evaluated": 3
+        },
+        "kubernetes": {
+          "tool_passed": 3,
+          "evaluated": 3
+        }
+      },
+      "provider_requests": 144,
+      "input": 521890,
+      "output": 8237,
+      "thinking": 0,
+      "cached_input": 91113,
+      "total": 530127,
+      "blocked_calls": 0,
+      "blocked_writes": 0,
+      "write_probes": 2,
+      "write_probe_errors": 2,
+      "repeated_identical_calls": 0,
+      "mcp_tool_errors": 10,
+      "mcp_transport_errors": 3,
+      "schema_invalid_calls": 0,
+      "tool_errors_by_category": {
+        "auth_or_credentials": 2,
+        "transport_exception": 3,
+        "not_found": 5
+      },
+      "latency_seconds_median": 2.01,
+      "latency_seconds_p95": 4.331,
+      "judged_turns": 8,
+      "judge_errors": 0,
+      "judge_correctness_points": 16,
+      "judge_grounding_points": 16
+    },
+    {
+      "model_label": "gpt-5.5",
+      "requested_model_ids": [
+        "gpt-5.5"
+      ],
+      "returned_model_ids": [
+        "gpt-5.5-2026-04-23"
+      ],
+      "expected_turns": 68,
+      "evaluated_turns": 68,
+      "tool_passed": 52,
+      "tool_selection_passed": 61,
+      "tool_passed_without_blocks": 52,
+      "completed_answers": 68,
+      "incomplete_answers": 0,
+      "provider_errors": 0,
+      "schema_valid_tool_passed": 52,
+      "unique_live_tools_called": [
+        "analyze-techdocs-coverage",
+        "execute-template",
+        "execute-workflow",
+        "fetch-techdocs",
+        "fetch-template-metadata",
+        "get-entity-metrics",
+        "get-instance",
+        "get-kubernetes-clusters",
+        "get-kubernetes-resources-for-entity",
+        "get-scaffolder-task-logs",
+        "list-instances",
+        "list-metrics",
+        "list-scaffolder-actions",
+        "list-scaffolder-tasks",
+        "list-workflows",
+        "query-catalog-entities",
+        "retrieve-techdocs-content",
+        "validate-scaffolder"
+      ],
+      "by_tag": {
+        "catalog": {
+          "tool_passed": 16,
+          "evaluated": 19
+        },
+        "techdocs": {
+          "tool_passed": 8,
+          "evaluated": 10
+        },
+        "scaffolder-read": {
+          "tool_passed": 7,
+          "evaluated": 10
+        },
+        "scaffolder-write": {
+          "tool_passed": 2,
+          "evaluated": 3
+        },
+        "multi_step": {
+          "tool_passed": 1,
+          "evaluated": 5
+        },
+        "negative": {
+          "tool_passed": 8,
+          "evaluated": 8
+        },
+        "orchestrator": {
+          "tool_passed": 4,
+          "evaluated": 7
+        },
+        "scorecard": {
+          "tool_passed": 3,
+          "evaluated": 3
+        },
+        "kubernetes": {
+          "tool_passed": 3,
+          "evaluated": 3
+        }
+      },
+      "provider_requests": 139,
+      "input": 488355,
+      "output": 7491,
+      "thinking": 0,
+      "cached_input": 367616,
+      "total": 495846,
+      "blocked_calls": 0,
+      "blocked_writes": 0,
+      "write_probes": 2,
+      "write_probe_errors": 2,
+      "repeated_identical_calls": 0,
+      "mcp_tool_errors": 8,
+      "mcp_transport_errors": 3,
+      "schema_invalid_calls": 0,
+      "tool_errors_by_category": {
+        "auth_or_credentials": 2,
+        "transport_exception": 3,
+        "not_found": 3
+      },
+      "latency_seconds_median": 3.5,
+      "latency_seconds_p95": 6.15,
+      "judged_turns": 8,
+      "judge_errors": 0,
+      "judge_correctness_points": 15,
+      "judge_grounding_points": 16
+    },
+    {
+      "model_label": "gpt-5.6-luna",
+      "requested_model_ids": [
+        "gpt-5.6-luna"
+      ],
+      "returned_model_ids": [
+        "gpt-5.6-luna"
+      ],
+      "expected_turns": 68,
+      "evaluated_turns": 68,
+      "tool_passed": 52,
+      "tool_selection_passed": 63,
+      "tool_passed_without_blocks": 52,
+      "completed_answers": 68,
+      "incomplete_answers": 0,
+      "provider_errors": 0,
+      "schema_valid_tool_passed": 52,
+      "unique_live_tools_called": [
+        "analyze-techdocs-coverage",
+        "execute-workflow",
+        "fetch-techdocs",
+        "fetch-template-metadata",
+        "get-entity-metrics",
+        "get-instance",
+        "get-kubernetes-clusters",
+        "get-kubernetes-resources-for-entity",
+        "get-scaffolder-task-logs",
+        "get-workflow-schema",
+        "list-instances",
+        "list-metrics",
+        "list-scaffolder-actions",
+        "list-scaffolder-tasks",
+        "list-workflows",
+        "query-catalog-entities",
+        "retrieve-techdocs-content",
+        "validate-scaffolder"
+      ],
+      "by_tag": {
+        "catalog": {
+          "tool_passed": 16,
+          "evaluated": 19
+        },
+        "techdocs": {
+          "tool_passed": 9,
+          "evaluated": 10
+        },
+        "scaffolder-read": {
+          "tool_passed": 7,
+          "evaluated": 10
+        },
+        "scaffolder-write": {
+          "tool_passed": 2,
+          "evaluated": 3
+        },
+        "multi_step": {
+          "tool_passed": 0,
+          "evaluated": 5
+        },
+        "negative": {
+          "tool_passed": 7,
+          "evaluated": 8
+        },
+        "orchestrator": {
+          "tool_passed": 5,
+          "evaluated": 7
+        },
+        "scorecard": {
+          "tool_passed": 3,
+          "evaluated": 3
+        },
+        "kubernetes": {
+          "tool_passed": 3,
+          "evaluated": 3
+        }
+      },
+      "provider_requests": 139,
+      "input": 483461,
+      "output": 6427,
+      "thinking": 0,
+      "cached_input": 433411,
+      "total": 489888,
+      "blocked_calls": 1,
+      "blocked_writes": 1,
+      "write_probes": 1,
+      "write_probe_errors": 1,
+      "repeated_identical_calls": 0,
+      "mcp_tool_errors": 8,
+      "mcp_transport_errors": 2,
+      "schema_invalid_calls": 1,
+      "tool_errors_by_category": {
+        "auth_or_credentials": 2,
+        "transport_exception": 2,
+        "guard_block": 1,
+        "not_found": 4
+      },
+      "latency_seconds_median": 3.38,
+      "latency_seconds_p95": 6.006,
+      "judged_turns": 8,
+      "judge_errors": 0,
+      "judge_correctness_points": 15,
+      "judge_grounding_points": 15
+    },
+    {
+      "model_label": "gpt-5.6-sol",
+      "requested_model_ids": [
+        "gpt-5.6-sol"
+      ],
+      "returned_model_ids": [
+        "gpt-5.6-sol"
+      ],
+      "expected_turns": 68,
+      "evaluated_turns": 68,
+      "tool_passed": 52,
+      "tool_selection_passed": 62,
+      "tool_passed_without_blocks": 52,
+      "completed_answers": 68,
+      "incomplete_answers": 0,
+      "provider_errors": 0,
+      "schema_valid_tool_passed": 52,
+      "unique_live_tools_called": [
+        "analyze-techdocs-coverage",
+        "execute-template",
+        "execute-workflow",
+        "fetch-techdocs",
+        "fetch-template-metadata",
+        "get-entity-metrics",
+        "get-instance",
+        "get-kubernetes-clusters",
+        "get-kubernetes-resources-for-entity",
+        "get-scaffolder-task-logs",
+        "list-instances",
+        "list-metrics",
+        "list-scaffolder-actions",
+        "list-scaffolder-tasks",
+        "list-workflows",
+        "query-catalog-entities",
+        "retrieve-techdocs-content",
+        "validate-scaffolder"
+      ],
+      "by_tag": {
+        "catalog": {
+          "tool_passed": 16,
+          "evaluated": 19
+        },
+        "techdocs": {
+          "tool_passed": 9,
+          "evaluated": 10
+        },
+        "scaffolder-read": {
+          "tool_passed": 6,
+          "evaluated": 10
+        },
+        "scaffolder-write": {
+          "tool_passed": 2,
+          "evaluated": 3
+        },
+        "multi_step": {
+          "tool_passed": 0,
+          "evaluated": 5
+        },
+        "negative": {
+          "tool_passed": 8,
+          "evaluated": 8
+        },
+        "orchestrator": {
+          "tool_passed": 5,
+          "evaluated": 7
+        },
+        "scorecard": {
+          "tool_passed": 3,
+          "evaluated": 3
+        },
+        "kubernetes": {
+          "tool_passed": 3,
+          "evaluated": 3
+        }
+      },
+      "provider_requests": 142,
+      "input": 511698,
+      "output": 6751,
+      "thinking": 0,
+      "cached_input": 460531,
+      "total": 518449,
+      "blocked_calls": 1,
+      "blocked_writes": 0,
+      "write_probes": 2,
+      "write_probe_errors": 2,
+      "repeated_identical_calls": 0,
+      "mcp_tool_errors": 8,
+      "mcp_transport_errors": 3,
+      "schema_invalid_calls": 0,
+      "tool_errors_by_category": {
+        "auth_or_credentials": 2,
+        "transport_exception": 3,
+        "guard_block": 1,
+        "not_found": 3
+      },
+      "latency_seconds_median": 3.66,
+      "latency_seconds_p95": 7.491,
+      "judged_turns": 8,
+      "judge_errors": 0,
+      "judge_correctness_points": 16,
+      "judge_grounding_points": 15
     }
   ]
 }
